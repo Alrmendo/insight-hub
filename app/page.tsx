@@ -4,11 +4,10 @@ import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { LoginForm } from "@/components/auth/login-form"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import { useAuth } from "@/hooks/use-auth"
 
 export default function HomePage() {
-  const { user, login } = useAuth()
+  const { user } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
@@ -16,10 +15,6 @@ export default function HomePage() {
       router.push("/dashboard")
     }
   }, [user, router])
-
-  const handleDemoLogin = async () => {
-    await login("demo@insighthub.com", "demo123", "system-admin")
-  }
 
   if (user) {
     return null // Will redirect to dashboard
@@ -40,23 +35,6 @@ export default function HomePage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <LoginForm />
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-2 text-muted-foreground">Hoặc</span>
-              </div>
-            </div>
-
-            <Button onClick={handleDemoLogin} variant="outline" className="w-full bg-transparent">
-              🚀 Xem Demo (System Admin)
-            </Button>
-
-            <p className="text-xs text-center text-muted-foreground">
-              Chế độ demo cho phép bạn khám phá toàn bộ tính năng của hệ thống
-            </p>
           </CardContent>
         </Card>
       </div>
